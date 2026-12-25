@@ -91,7 +91,7 @@
 
 <header>
   <h1>📊 ExpenseIA</h1>
-  <p>Privacy Policy · Last updated: May 2026</p>
+  <p>Privacy Policy · Last updated: December 2026</p>
 </header>
 
 <div class="lang-switch">
@@ -102,63 +102,100 @@
 
   <div class="card">
 
-    <h2>1. Data Controller</h2>
+    <h2>1. Data controller</h2>
     <p>ExpenseIA is an independently developed application. For any privacy-related inquiries, contact us at: <a href="mailto:neoappsia@gmail.com">neoappsia@gmail.com</a></p>
 
-    <h2>2. What data we collect and how we use it</h2>
+    <h2>2. What data we process and how we use it</h2>
 
-    <h3>2.1 Financial data (stored locally)</h3>
-    <p>All your expense history, income, budgets, accounts, debts, and saving goals are stored <strong>exclusively on your device</strong> using SQLite. They are never transmitted to our servers or shared with third parties.</p>
+    <h3>2.1 Financial data (stored on your device)</h3>
+    <p>Your expense history, income, budgets, accounts, debts and saving goals are stored <strong>on your device</strong>, in a local database. We have no server holding your history. The only data that leaves the device is what the features described below need.</p>
 
-    <h3>2.2 Payment notifications (auto-capture)</h3>
-    <p>If you enable auto-capture, the app requests access to your notifications. Only the <strong>text of payment notifications</strong> (amount, merchant) is read to automatically record expenses. Your banking credentials, account numbers, or sensitive information are never accessed.</p>
-    <p>Notification text may be sent to <strong>Google Cloud Vertex AI</strong> (an AI service) to categorize the expense. This text is anonymized beforehand and does not contain direct banking information. Processing takes place on servers located in the <strong>European Union</strong>. See Google Cloud's privacy policy at: <a href="https://cloud.google.com/privacy" target="_blank">cloud.google.com/privacy</a></p>
+    <h3>2.2 Artificial intelligence features</h3>
+    <p>Some features use <strong>Google Cloud (Vertex AI)</strong> artificial intelligence models. Each one sends only what it needs:</p>
+    <ul>
+      <li><strong>Automatic notification capture</strong> (if you enable it): the name of the app sending the alert and the text of the payment notification, after hiding the card, account and phone numbers we detect. To assign a category we send the merchant, the amount and examples of how you have categorised other merchants.</li>
+      <li><strong>Receipt scanning</strong>: the photo is read on your device and is not sent. The text of the receipt is sent.</li>
+      <li><strong>Bank statement import</strong>: the file is read on your device and is not sent. The description and amount of the transactions are sent to categorise them.</li>
+      <li><strong>Voice entry</strong>: see section 2.3.</li>
+      <li><strong>Chat, reports and suggestions</strong>: your questions and a summary of your finances (expense and income totals, categories, top merchants, budgets, saving goals and upcoming charges).</li>
+    </ul>
+    <p>Requests go through our intermediary servers, hosted on <strong>Cloudflare</strong> and <strong>Google Cloud</strong>, which check that they come from the app and limit usage. To do this they process technical data such as the IP address and a Google Play verification code. We do not store the content of the requests. The artificial intelligence model processes them on servers in the <strong>European Union</strong>. Google may temporarily keep request data to speed up responses and detect abuse, under its own terms. See its policy at: <a href="https://cloud.google.com/privacy" target="_blank">cloud.google.com/privacy</a></p>
 
-    <h3>2.3 Subscriptions and purchases</h3>
-    <p>Subscriptions and one-time purchases are managed through <strong>RevenueCat</strong>. RevenueCat may collect an anonymous device identifier to manage your subscription status. See their policy at: <a href="https://www.revenuecat.com/privacy" target="_blank">revenuecat.com/privacy</a></p>
+    <h3>2.3 Adding expenses and income by voice</h3>
+    <p>If you choose to add an expense or income by voice, the app asks for permission to use the <strong>microphone</strong> and records only while the voice entry screen is open, for a maximum of 20 seconds. It never records in the background.</p>
+    <p>The recording is sent encrypted to our server on Google Cloud and to Vertex AI for the sole purpose of obtaining the amount, merchant, date and other details of the transaction, which you can review before saving. Your language, your currencies and the date and time are sent with it. <strong>We do not store the recording</strong>: it is deleted from the device when finished and is not kept on our server. We do not use it to identify you or for advertising.</p>
+    <p>This feature is optional. You can withdraw the microphone permission in your device settings and keep adding transactions manually.</p>
 
-    <h3>2.4 Advertising</h3>
-    <p>The free version displays ads through <strong>Google AdMob</strong>. AdMob may collect device data and advertising identifiers to show relevant ads. You can opt out of personalized advertising in your device settings. See Google's policy at: <a href="https://policies.google.com/privacy" target="_blank">policies.google.com/privacy</a></p>
+    <h3>2.4 Subscriptions and purchases</h3>
+    <p>Payments are handled by Google Play; we do not receive your card details. Subscription status is managed with <strong>RevenueCat</strong>, which receives an anonymous identifier, your in-app purchase history and the source of the installation (for example, the campaign you came from). See its policy at: <a href="https://www.revenuecat.com/privacy" target="_blank">revenuecat.com/privacy</a></p>
 
-    <h3>2.5 Google Drive backup</h3>
-    <p>If you enable backup, your data is uploaded to a private folder in your Google Drive account (<code>appDataFolder</code>). This folder is not visible to the user when browsing Drive and can only be accessed by the app itself. All transfers are performed over HTTPS. See Google's policy at: <a href="https://policies.google.com/privacy" target="_blank">policies.google.com/privacy</a></p>
+    <h3>2.5 Usage statistics and advertising measurement</h3>
+    <p>The app does not show ads. We use:</p>
+    <ul>
+      <li><strong>Firebase Analytics</strong> (Google), to know which screens and features are used. It may include the category of a transaction, but not its amount or merchant.</li>
+      <li><strong>Firebase Analytics and Meta</strong> (Facebook and Instagram), to measure whether our advertising works and to show you ExpenseIA ads in other apps and websites. They may receive the device's advertising identifier and events such as registration, trial start or subscription, including its price.</li>
+    </ul>
+    <p>In the European Economic Area, the United Kingdom and Switzerland, these two purposes are only activated with your consent. In any country you can change your choice in <strong>Settings → Privacy and consent</strong>. See the policies of <a href="https://policies.google.com/privacy" target="_blank">Google</a> and <a href="https://www.facebook.com/privacy/policy" target="_blank">Meta</a>.</p>
+
+    <h3>2.6 Error reports</h3>
+    <p>If the app fails, <strong>Firebase Crashlytics</strong> (Google) receives a technical report with the error, device model, system version and an installation identifier. We use it only to fix faults.</p>
+
+    <h3>2.7 Contact, feedback and earlier free trials</h3>
+    <p>If you write to us, we receive your email address and message, together with the app and system version and your language. If you use the in-app form, the message, the email address you choose to give and a device identifier are stored in <strong>Firebase Firestore</strong> (Google).</p>
+    <p>The app also uses that device identifier to check in Firestore whether you started a free trial in an earlier version, so that we can honour it.</p>
+
+    <h3>2.8 Google Drive backup</h3>
+    <p>If you enable backup, your data is uploaded to a private folder in your Google Drive account (<code>appDataFolder</code>), which only the app can access. See Google's policy at: <a href="https://policies.google.com/privacy" target="_blank">policies.google.com/privacy</a></p>
+
+    <h3>2.9 Exchange rates</h3>
+    <p>If you use several currencies, the app looks up exchange rates in external services. Only the currencies and, where applicable, the date are sent.</p>
 
     <h2>3. Permissions the app requests</h2>
     <table>
       <tr><th>Permission</th><th>Reason</th></tr>
-      <tr><td>Notification access</td><td>Auto-capture of expenses and income from banking apps</td></tr>
-      <tr><td>Internet</td><td>AI categorization, advertising, subscription management, backup</td></tr>
+      <tr><td>Notification access</td><td>Automatic capture of expenses and income from banking apps (optional)</td></tr>
+      <tr><td>Microphone</td><td>Adding expenses and income by voice, only while you are speaking (optional)</td></tr>
+      <tr><td>Camera and photos</td><td>Receipt scanning (optional)</td></tr>
+      <tr><td>Show notifications</td><td>Alerts about budgets, charges and captured expenses (optional)</td></tr>
+      <tr><td>Internet</td><td>Artificial intelligence, subscriptions, backup, statistics and exchange rates</td></tr>
       <tr><td>Google account</td><td>Google Drive backup (optional)</td></tr>
     </table>
 
-    <h2>4. Third-party data sharing</h2>
-    <p>We do not sell, rent, or share your financial data with any third party. The only external services involved are:</p>
+    <h2>4. Who we share data with</h2>
+    <p>We do not sell or rent your data. These providers are involved, only for the purposes described above:</p>
     <ul>
-      <li><strong>Google Cloud Vertex AI</strong>: anonymized notification text (for categorization only, processed in the EU)</li>
+      <li><strong>Google Cloud</strong> (Vertex AI and Cloud Run): artificial intelligence features and voice entry</li>
+      <li><strong>Cloudflare</strong>: intermediary server for the artificial intelligence features</li>
+      <li><strong>Google Firebase</strong>: statistics, advertising measurement, error reports and feedback</li>
+      <li><strong>Meta</strong>: advertising measurement</li>
       <li><strong>RevenueCat</strong>: subscription management</li>
-      <li><strong>Google AdMob</strong>: advertising (free version)</li>
-      <li><strong>Google Drive</strong>: optional user-initiated backup</li>
+      <li><strong>Google Drive</strong>: optional backup in your own account</li>
     </ul>
+    <p>Some of these providers may process data outside the European Economic Area, with the safeguards set out in their terms.</p>
 
-    <h2 id="deletion">5. Data retention and deletion</h2>
-    <p>All financial data resides on your device. You can delete it at any time from <strong>Settings → Delete all data</strong>. Uninstalling the app automatically removes all local data.</p>
-    <p>To delete your Google Drive backup, disconnect your account from <strong>Settings → Backup → Disconnect</strong> and remove the file from your Google Drive. For any other deletion request contact us at <a href="mailto:neoappsia@gmail.com">neoappsia@gmail.com</a>.</p>
+    <h2>5. Legal basis</h2>
+    <p>We process data to provide the features you use (performance of the service), with your consent for statistics, advertising measurement and optional permissions, and on the basis of our legitimate interest in keeping the app secure and fixing errors.</p>
 
-    <h2>6. Security</h2>
+    <h2 id="deletion">6. Data retention and deletion</h2>
+    <p>Data on your device is kept until you delete it in <strong>Settings → Delete all data</strong> or uninstall the app.</p>
+    <p>To delete your backup, disconnect your account from <strong>Settings → Backup → Disconnect</strong> and delete the app's data in your Google Drive settings (<strong>Manage apps</strong>).</p>
+    <p>To delete your messages or any other data we hold, write to <a href="mailto:neoappsia@gmail.com">neoappsia@gmail.com</a>. Statistics, error and subscription data are kept for the periods set by each provider.</p>
+
+    <h2>7. Security</h2>
     <ul>
-      <li>Local data can be protected with an access PIN.</li>
-      <li>The Google Drive backup is stored in a private folder accessible only by the app, transmitted over HTTPS.</li>
-      <li>We do not maintain any proprietary servers storing user data.</li>
+      <li>All communications with external services are encrypted (HTTPS).</li>
+      <li>You can protect the app with an access PIN.</li>
+      <li>Our servers do not store your financial history or your voice recordings.</li>
     </ul>
 
-    <h2>7. Children</h2>
+    <h2>8. Children</h2>
     <p>This application is not directed at children under 16 years of age and we do not knowingly collect data from minors.</p>
 
-    <h2>8. Changes to this policy</h2>
-    <p>Any significant changes will be communicated through an app store update. The date at the top of this document always reflects the current version.</p>
-
     <h2>9. Your rights</h2>
-    <p>Since data is stored locally on your device, you have full control over it at all times. For inquiries about data processed by third parties (AdMob, RevenueCat, Google Cloud), please refer to their respective policies linked above. For any other question contact us at <a href="mailto:neoappsia@gmail.com">neoappsia@gmail.com</a>.</p>
+    <p>You can request access, rectification, erasure, restriction or portability of your data, or object to its processing, by writing to <a href="mailto:neoappsia@gmail.com">neoappsia@gmail.com</a>. You can withdraw your consent at any time. If you believe we have not handled your request properly, you can complain to your country's data protection authority.</p>
+
+    <h2>10. Changes to this policy</h2>
+    <p>We will publish any changes here. The date at the top of this document shows the current version.</p>
 
   </div>
 
